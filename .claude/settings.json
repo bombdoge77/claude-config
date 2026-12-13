@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "osascript -e 'display notification \"Task complete\" with title \"Claude Code\" sound name \"Glass\"' >/dev/null 2>&1 || true"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/notify-stop.sh\" >/dev/null 2>&1 || true"
           },
           {
             "type": "command",
