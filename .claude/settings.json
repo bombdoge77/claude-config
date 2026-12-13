@@ -19,6 +19,7 @@
   },
   "sandbox": {
     "enabled": false,
+    "allowUnsandboxedCommands": false,
     "network": {
       "allowedDomains": [
         "github.com",
