@@ -1,6 +1,6 @@
-# Demo Docs Index
+# Docs Index
 
-Table of contents for all documentation in `demo/docs/`. Read this first to find the right doc before making changes.
+Table of contents for all documentation in `docs/`. Read this first to find the right doc before making changes.
 
 When you add or rename a doc, update this table.
 

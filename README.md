@@ -8,18 +8,14 @@ Personal Claude Code configuration and a reference full-stack demo project. This
 .
 ├── CLAUDE.md                    — Global instructions loaded by Claude in every session
 ├── .claude/
-│   ├── settings.json            — Permissions, hooks, plugins, env vars
-│   └── plugins/                 — Installed plugin metadata
-├── demo/                        — Full-stack todo app (reference project)
-│   ├── backend/                 — Node.js + Express REST API
-│   ├── frontend/                — Vite + React + React Query
-│   └── docs/                    — Project documentation
-│       ├── index.md             — Doc index (read this first)
-│       ├── backend/             — Backend architecture + API reference
-│       └── frontend/            — Frontend architecture + component reference
-└── docs/superpowers/
-    ├── specs/                   — Design specs (brainstorming outputs)
-    └── plans/                   — Implementation plans
+│   └── settings.json            — Permissions, hooks, plugins, env vars
+├── backend/                     — Node.js + Express REST API
+├── frontend/                    — Vite + React + React Query
+├── docs/                        — Project documentation
+│   ├── index.md                 — Doc index (read this first)
+│   ├── backend/                 — Backend architecture + API reference
+│   └── frontend/                — Frontend architecture + component reference
+└── package.json                 — Root scripts to install/run backend + frontend
 ```
 
 ---
@@ -39,7 +35,7 @@ Instructions at lower levels take precedence. Put global preferences (tone, comm
 **What to put in CLAUDE.md:**
 - Workflow rules ("always work in a worktree", "run tests before committing")
 - Naming conventions and code style rules that aren't obvious from the code
-- Where things live ("docs index is at `demo/docs/index.md`, read it first")
+- Where things live ("docs index is at `docs/index.md`, read it first")
 - Things Claude tends to forget or get wrong in your specific setup
 
 **What not to put in CLAUDE.md:**
@@ -108,11 +104,11 @@ Structured documentation that Claude knows about solves this. Instead of re-infe
 
 Three pieces work together:
 
-**1. `demo/docs/` directory**
+**1. `docs/` directory**
 
 Documentation lives alongside the code. Subdirectories match the codebase structure (`backend/`, `frontend/`). Each doc covers one topic: architecture, API reference, component reference, etc.
 
-**2. `demo/docs/index.md` — the TOC**
+**2. `docs/index.md` — the TOC**
 
 A single markdown table listing every doc with a one-line description and topic tags. This is what Claude reads first. It tells Claude where to look without making it read everything.
 
@@ -130,16 +126,16 @@ When Claude needs to know about the backend API, it reads the index, finds the r
 `settings.json` registers two hooks that inject prompts into the conversation at key moments:
 
 ```
-SessionStart → "Read demo/docs/index.md before doing any work on the demo."
-SessionEnd   → "If you changed any docs this session, update demo/docs/index.md."
+SessionStart → "Read docs/index.md before doing any work."
+SessionEnd   → "If you changed any docs this session, update docs/index.md."
 ```
 
 This means Claude never has to be reminded manually. Every session starts with orientation. Every session that touches docs ends with the index being updated. The docs stay current without discipline.
 
 ### Adding a new doc
 
-1. Create the file under `demo/docs/<area>/your-topic.md`
-2. Add a row to `demo/docs/index.md`
+1. Create the file under `docs/<area>/your-topic.md`
+2. Add a row to `docs/index.md`
 
 Claude will do step 2 automatically if it created the doc (the SessionEnd hook reminds it). For docs you write yourself, update the index manually.
 
@@ -255,8 +251,8 @@ The core workflow plugin. Skills include:
 **Typical workflow:**
 
 ```
-brainstorming → writes spec to docs/superpowers/specs/
-writing-plans → writes plan to docs/superpowers/plans/
+brainstorming → writes a design spec
+writing-plans → writes an implementation plan
 subagent-driven-development → implements plan task by task, with reviews
 finishing-a-development-branch → wraps up and prepares for merge
 ```
@@ -279,10 +275,9 @@ Slack workflow tools. Lets Claude post messages, read channel history, and inter
 
 ---
 
-## Running the demo
+## Running the app
 
 ```bash
-cd demo
 npm install          # installs concurrently
 npm run install:all  # installs backend + frontend deps
 npm start            # starts both, colour-coded output
@@ -293,5 +288,5 @@ Open http://localhost:5173. The Vite dev server proxies `/api` to the backend �
 ## Running backend tests
 
 ```bash
-cd demo/backend && npm test
+cd backend && npm test
 ```
