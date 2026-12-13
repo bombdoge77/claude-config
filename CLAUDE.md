@@ -47,3 +47,13 @@ reflect any new or renamed files.
 ## Manual Validation After Implementation
 
 Once implementation on a ticket is finished, if the change can be verified by manual testing (e.g. UI changes, user-facing behavior), boot up the local dev environment so the user can validate it themselves. Share the URL or launch command and say what to check before considering the ticket done.
+
+## Signalling a Finished Implementation
+
+When you finish implementing a ticket, feature, fix or chore and it is ready for the user to review or validate, end your final message with this exact line:
+
+```
+✅ Implementation complete
+```
+
+A Stop hook (`.claude/hooks/notify-stop.sh`) sends the user a desktop notification only when it sees this line. Don't use it for anything else: not for answers, plans, progress updates, partial work, or turns where you're waiting on the user or on background agents.
