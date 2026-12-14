@@ -1,12 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toggleTodo, deleteTodo } from '../api/todos';
 
-const CARD_COLORS = [
-  { bg: '#1f1a0e', border: '#302610' }, // amber
-  { bg: '#0f1a11', border: '#152817' }, // sage
-  { bg: '#0e1219', border: '#142030' }, // slate
-  { bg: '#160f1d', border: '#23182d' }, // mauve
-];
+const CARD_VARIANTS = ['amber', 'sage', 'slate', 'mauve'];
 
 export default function TodoItem({ todo }) {
   const queryClient = useQueryClient();
@@ -22,10 +17,10 @@ export default function TodoItem({ todo }) {
     onSuccess: invalidate,
   });
 
-  const { bg, border } = CARD_COLORS[parseInt(todo.id) % CARD_COLORS.length];
+  const variant = CARD_VARIANTS[parseInt(todo.id) % CARD_VARIANTS.length];
 
   return (
-    <li className="todo-item" style={{ background: bg, borderColor: border }}>
+    <li className={`todo-item todo-item--${variant}`}>
       <input
         className="todo-checkbox"
         type="checkbox"

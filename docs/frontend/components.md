@@ -54,3 +54,17 @@ Fetch wrappers for all backend endpoints. All functions use a `checkOk` helper t
 - Checkbox calls `toggleTodo(todo.id)` via `useMutation`, invalidates `['todos']` on success
 - Delete button calls `deleteTodo(todo.id)` via `useMutation`, invalidates `['todos']` on success
 - Title has `text-decoration: line-through` when `todo.completed` is true
+- Card colour is a `todo-item--{amber|sage|slate|mauve}` class chosen by `id % 4`; colours come from theme CSS variables
+
+---
+
+## ThemeToggle
+
+**File:** `src/components/ThemeToggle.jsx`
+
+**Responsibility:** Switch between light and dark mode.
+
+**Behaviour:**
+- Initial state from `getInitialTheme()` (`src/theme.js`): stored preference, else OS `prefers-color-scheme`
+- On change: `applyTheme()` sets `document.documentElement.dataset.theme` and saves to `localStorage['theme']`
+- Shows ☀ in dark mode (switch to light) and ☾ in light mode; `aria-label` describes the target mode

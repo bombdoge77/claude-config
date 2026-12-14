@@ -16,6 +16,42 @@
   --accent-hover:   #dbb560;
   --danger:         #7a3535;
   --danger-hover:   #a84848;
+
+  --card-amber-bg:     #1f1a0e;
+  --card-amber-border: #302610;
+  --card-sage-bg:      #0f1a11;
+  --card-sage-border:  #152817;
+  --card-slate-bg:     #0e1219;
+  --card-slate-border: #142030;
+  --card-mauve-bg:     #160f1d;
+  --card-mauve-border: #23182d;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg:             #f5f2ea;
+  --surface:        #ece8dc;
+  --border:         #d9d3c2;
+  --border-focus:   #b08a3e;
+  --text:           #2a2720;
+  --text-dim:       #8a8576;
+  --text-done:      #b8b3a4;
+  --accent:         #a77d24;
+  --accent-hover:   #8f6a1a;
+  --danger:         #c46060;
+  --danger-hover:   #a83c3c;
+
+  --card-amber-bg:     #f6ecd4;
+  --card-amber-border: #e8d8b0;
+  --card-sage-bg:      #e5eee1;
+  --card-sage-border:  #cddec7;
+  --card-slate-bg:     #e2e8f0;
+  --card-slate-border: #cad5e3;
+  --card-mauve-bg:     #ece3f1;
+  --card-mauve-border: #d9cae2;
+
+  color-scheme: light;
 }
 
 html, body {
@@ -25,6 +61,7 @@ html, body {
   font-family: 'Syne', sans-serif;
   -webkit-font-smoothing: antialiased;
   font-size: 15px;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 #root {
@@ -43,6 +80,37 @@ html, body {
 
 .app-header {
   margin-bottom: 3.5rem;
+}
+
+.app-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  outline: none;
 }
 
 .app-title {
@@ -160,6 +228,11 @@ html, body {
   border: 1px solid transparent;
   animation: slideIn 0.18s ease;
 }
+
+.todo-item--amber { background: var(--card-amber-bg); border-color: var(--card-amber-border); }
+.todo-item--sage  { background: var(--card-sage-bg);  border-color: var(--card-sage-border); }
+.todo-item--slate { background: var(--card-slate-bg); border-color: var(--card-slate-border); }
+.todo-item--mauve { background: var(--card-mauve-bg); border-color: var(--card-mauve-border); }
 
 /* custom circular checkbox */
 .todo-checkbox {
