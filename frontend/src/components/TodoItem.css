@@ -1,0 +1,123 @@
+/* Badges and edit button for TodoItem (F2, #13). */
+
+.todo-item {
+  align-items: flex-start;
+}
+
+.todo-item .todo-checkbox {
+  margin-top: 0.2rem;
+}
+
+.todo-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.todo-body .todo-title {
+  overflow-wrap: anywhere;
+}
+
+.todo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.todo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text-dim);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.todo-badge--priority {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.todo-badge--low {
+  color: #7f9a86;
+  border-color: #253328;
+}
+
+.todo-badge--medium {
+  color: var(--accent);
+  border-color: #3d3218;
+}
+
+.todo-badge--high {
+  color: #d27a5e;
+  border-color: #4a261c;
+}
+
+.todo-badge--due {
+  color: var(--text);
+}
+
+.todo-badge--overdue {
+  color: var(--danger-hover);
+  border-color: var(--danger);
+  background: rgba(122, 53, 53, 0.15);
+}
+
+.todo-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.todo-badge--tag {
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.todo-badge--tag:hover,
+.todo-badge--tag:focus-visible {
+  color: var(--accent);
+  border-color: var(--border-focus);
+  outline: none;
+}
+
+.todo-edit {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.2rem;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.todo-item:hover .todo-edit,
+.todo-edit:focus-visible,
+.todo-delete:focus-visible {
+  opacity: 1;
+}
+
+.todo-edit:hover {
+  color: var(--accent);
+}
+
+.todo-item--editing {
+  display: block;
+}
