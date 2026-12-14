@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toggleTodo, deleteTodo } from '../api/todos';
-import { request } from '../api/client';
+import { invalidateTodoData } from '../api/invalidate';
+import { listsQuery } from '../api/lists';
 import { useFilters } from '../state/filters';
 import TodoEditor from './TodoEditor';
 import './TodoItem.css';
@@ -38,14 +39,10 @@ export default function TodoItem({ todo }) {
   const queryClient = useQueryClient();
   const { setFilters } = useFilters();
   const [editing, setEditing] = useState(false);
-  const invalidate = () => queryClient.invalidateQueries({ queryKey: ['todos'] });
+  const invalidate = () => invalidateTodoData(queryClient);
 
   // Shared with the sidebar (F1). Failure just means no list badge.
-  const { data: lists } = useQuery({
-    queryKey: ['lists'],
-    queryFn: () => request('/api/lists'),
-    retry: false,
-  });
+  const { data: lists } = useQuery(listsQuery);
 
   const { mutate: toggle } = useMutation({
     mutationFn: () => toggleTodo(todo.id),

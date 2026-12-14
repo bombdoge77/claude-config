@@ -1,44 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createList, deleteList, fetchLists, updateList } from '../api/lists';
+import { invalidateTodoData } from '../api/invalidate';
+import { createList, deleteList, listsQuery, updateList } from '../api/lists';
 import { useFilters } from '../state/filters';
+import TagList from './TagList';
 import './Sidebar.css';
 
 const MAX_NAME = 40;
 const PALETTE = ['#c9a24a', '#6f9a6a', '#5b7fa8', '#9a6fa8', '#b0644f', '#4f9a96'];
 
-// Invalidates everything a list mutation can change: the lists themselves and
-// any todo query (deleting a list moves its todos to Inbox).
+// List mutations change the lists and any todo query (deleting a list moves its
+// todos to Inbox).
 function useInvalidateListsAndTodos() {
   const queryClient = useQueryClient();
-  return () => {
-    queryClient.invalidateQueries({ queryKey: ['lists'] });
-    queryClient.invalidateQueries({ queryKey: ['todos'] });
-  };
+  return () => invalidateTodoData(queryClient);
 }
 
 export default function Sidebar() {
-  const queryClient = useQueryClient();
   const { filters, setFilters } = useFilters();
-
-  const { data: lists = [], isError } = useQuery({
-    queryKey: ['lists'],
-    queryFn: fetchLists,
-    // A 404 means the Lists API isn't there; don't keep hammering it.
-    retry: (failureCount, error) => error?.status !== 404 && failureCount < 2,
-  });
-
-  // openCount changes whenever a todo is toggled, deleted or moved, but not every
-  // todo mutation invalidates ['lists']. Refresh lists after any successful mutation.
-  useEffect(
-    () =>
-      queryClient.getMutationCache().subscribe((event) => {
-        if (event.type === 'updated' && event.action?.type === 'success') {
-          queryClient.invalidateQueries({ queryKey: ['lists'] });
-        }
-      }),
-    [queryClient],
-  );
+  const { data: lists = [], isError } = useQuery(listsQuery);
 
   const select = (listId) => setFilters((f) => ({ ...f, listId }));
   const activeId = filters.listId;
@@ -69,6 +49,8 @@ export default function Sidebar() {
       ) : (
         <CreateListForm nextColor={PALETTE[lists.length % PALETTE.length]} />
       )}
+
+      <TagList />
     </nav>
   );
 }

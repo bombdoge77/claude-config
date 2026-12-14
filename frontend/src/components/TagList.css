@@ -1,0 +1,11 @@
+/* Tags section of the sidebar. Reuses the .sidebar-* row styles from Sidebar.css. */
+
+.tag-list {
+  margin-top: 2rem;
+}
+
+.tag-list .sidebar-name::before {
+  content: '#';
+  color: var(--text-dim);
+  margin-right: 0.1em;
+}

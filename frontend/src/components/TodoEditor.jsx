@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { updateTodoAttributes } from '../api/todos';
-import { request } from '../api/client';
+import { invalidateTodoData } from '../api/invalidate';
+import { listsQuery } from '../api/lists';
 import './TodoEditor.css';
 
 const PRIORITIES = ['none', 'low', 'medium', 'high'];
@@ -37,11 +38,7 @@ export default function TodoEditor({ todo, onClose }) {
   const [listId, setListId] = useState(initial.listId);
 
   // Shared with the sidebar (F1). On failure the select offers only Inbox.
-  const { data } = useQuery({
-    queryKey: ['lists'],
-    queryFn: () => request('/api/lists'),
-    retry: false,
-  });
+  const { data } = useQuery(listsQuery);
   const lists = Array.isArray(data) ? data : [];
   // Keep the todo's current list selectable even if lists failed to load,
   // so opening the editor never silently implies a move to Inbox.
@@ -52,8 +49,7 @@ export default function TodoEditor({ todo, onClose }) {
   const { mutate: save, isPending, error, reset } = useMutation({
     mutationFn: (fields) => updateTodoAttributes(todo.id, fields),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['todos'] });
-      queryClient.invalidateQueries({ queryKey: ['lists'] });
+      invalidateTodoData(queryClient);
       onClose();
     },
   });

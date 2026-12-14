@@ -15,3 +15,11 @@ export const updateList = (id, fields) =>
 
 // Todos in the deleted list move to Inbox server-side. Resolves to null (204).
 export const deleteList = (id) => request(`/api/lists/${id}`, { method: 'DELETE' });
+
+// Shared query options, so every ['lists'] observer agrees on fetch and retry.
+// A 404 means the Lists API isn't there; don't keep hammering it.
+export const listsQuery = {
+  queryKey: ['lists'],
+  queryFn: fetchLists,
+  retry: (failureCount, error) => error?.status !== 404 && failureCount < 2,
+};
