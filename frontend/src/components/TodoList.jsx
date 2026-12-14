@@ -1,11 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchTodos } from '../api/todos';
+import { useFilters } from '../state/filters';
 import TodoItem from './TodoItem';
 
 export default function TodoList() {
+  const { filters } = useFilters();
   const { data: todos, isLoading, isError } = useQuery({
-    queryKey: ['todos'],
-    queryFn: fetchTodos,
+    queryKey: ['todos', filters],
+    queryFn: () => fetchTodos(filters),
   });
 
   if (isLoading) return <p className="todo-state">loading...</p>;

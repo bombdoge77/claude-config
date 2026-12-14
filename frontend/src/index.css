@@ -38,7 +38,37 @@ html, body {
 
 .app {
   width: 100%;
+  max-width: 820px;
+}
+
+/* Two columns: sidebar (lists) on the left, todos on the right. */
+.app-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 2rem;
+  min-width: 0;
+}
+
+.app-main {
+  min-width: 0;
   max-width: 540px;
+}
+
+@media (max-width: 720px) {
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .app-sidebar {
+    position: static;
+  }
 }
 
 .app-header {

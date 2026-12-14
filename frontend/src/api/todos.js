@@ -1,20 +1,33 @@
-const checkOk = (r) => {
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r;
-};
+import { request } from './client';
 
-export const fetchTodos = () =>
-  fetch('/api/todos').then(checkOk).then(r => r.json());
+// Serializes a filters object (see state/filters.jsx) into the GET /api/todos
+// query string. Empty values are omitted; `tag` repeats, `priority` is a comma list.
+export function buildTodoQuery(filters = {}) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value === undefined || value === null || value === '') continue;
+    if (key === 'tag') {
+      [].concat(value).forEach(tag => params.append('tag', tag));
+    } else if (Array.isArray(value)) {
+      if (value.length) params.set(key, value.join(','));
+    } else {
+      params.set(key, String(value));
+    }
+  }
+  const qs = params.toString();
+  return qs ? `?${qs}` : '';
+}
 
-export const createTodo = (title) =>
-  fetch('/api/todos', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ title }),
-  }).then(checkOk).then(r => r.json());
+export const fetchTodos = (filters) => request(`/api/todos${buildTodoQuery(filters)}`);
 
-export const toggleTodo = (id) =>
-  fetch(`/api/todos/${id}`, { method: 'PATCH' }).then(checkOk).then(r => r.json());
+// `fields` may include listId, tags, priority and dueDate.
+export const createTodo = (title, fields = {}) =>
+  request('/api/todos', { method: 'POST', body: { title, ...fields } });
 
-export const deleteTodo = (id) =>
-  fetch(`/api/todos/${id}`, { method: 'DELETE' }).then(checkOk);
+export const toggleTodo = (id) => request(`/api/todos/${id}`, { method: 'PATCH' });
+
+// Partial update of { title, listId, tags, priority, dueDate }.
+export const updateTodoAttributes = (id, fields) =>
+  request(`/api/todos/${id}/attributes`, { method: 'PATCH', body: fields });
+
+export const deleteTodo = (id) => request(`/api/todos/${id}`, { method: 'DELETE' });
