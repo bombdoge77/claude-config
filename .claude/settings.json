@@ -1,0 +1,77 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Bash(git push --force*)",
+      "Bash(git push * -f)",
+      "Bash(git push -f *)",
+      "Bash(git push -u *)",
+      "Bash(git push --set-upstream *)",
+      "Bash(git rebase*)",
+      "Bash(git branch -D *)",
+      "Bash(git worktree remove *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(sudo rm *)"
+    ],
+    "defaultMode": "auto"
+  },
+  "sandbox": {
+    "enabled": false,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "registry.npmjs.org"
+      ],
+      "allowLocalBinding": true
+    },
+    "excludedCommands": [
+      "git push *",
+      "git fetch *",
+      "git pull *",
+      "git worktree remove *"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/notify-stop.sh\" >/dev/null 2>&1 || true"
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-on-stop.sh\" check",
+            "timeout": 120,
+            "statusMessage": "Running ESLint..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-on-stop.sh\" mark"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.message // \"Claude Code needs your input\"' | { read -r m; osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"Claude Code\" sound name \"Ping\"' -e 'end run' \"$m\"; } >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ]
+  }
+}
