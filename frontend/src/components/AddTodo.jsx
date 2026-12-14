@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { invalidateTodoData } from '../api/invalidate';
 import { createTodo } from '../api/todos';
 import { useFilters } from '../state/filters';
 
@@ -13,8 +14,7 @@ export default function AddTodo() {
   const { mutate, isPending } = useMutation({
     mutationFn: (newTitle) => createTodo(newTitle, listId ? { listId } : {}),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['todos'] });
-      queryClient.invalidateQueries({ queryKey: ['lists'] });
+      invalidateTodoData(queryClient);
       setTitle('');
     },
   });
