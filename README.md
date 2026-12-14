@@ -234,29 +234,6 @@ Skills are invoked with the `Skill` tool (or the `/skill-name` shorthand in chat
 
 ### Installed plugins
 
-**superpowers**
-
-The core workflow plugin. Skills include:
-
-| Skill | What it does |
-|-------|-------------|
-| `superpowers:brainstorming` | Structured design sessions: Claude asks clarifying questions, proposes 2-3 approaches with trade-offs, presents a design for approval, then writes a spec doc |
-| `superpowers:writing-plans` | Turns an approved spec into a detailed implementation plan with task-by-task steps, exact file paths, and code snippets |
-| `superpowers:subagent-driven-development` | Executes a plan by dispatching a fresh subagent per task (isolated context), then running a spec compliance review and a code quality review before marking the task done |
-| `superpowers:executing-plans` | Alternative to subagent-driven: executes a plan inline in the current session with human review checkpoints |
-| `superpowers:test-driven-development` | Enforces the red-green-refactor TDD loop: write a failing test, confirm it fails, implement, confirm it passes, commit |
-| `superpowers:using-git-worktrees` | Step-by-step guide to setting up an isolated worktree before starting feature work |
-| `superpowers:finishing-a-development-branch` | End-of-branch checklist: tests passing, docs updated, branch ready for review |
-
-**Typical workflow:**
-
-```
-brainstorming → writes a design spec
-writing-plans → writes an implementation plan
-subagent-driven-development → implements plan task by task, with reviews
-finishing-a-development-branch → wraps up and prepares for merge
-```
-
 **code-review**
 
 PR review workflow. Gives Claude a structured process for reviewing pull requests: summary, risk assessment, per-file comments, and an overall verdict.
